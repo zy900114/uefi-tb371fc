@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: BSD-2-Clause-Patent
+#ifndef TB371FC_INPUT_H
+#define TB371FC_INPUT_H
+
+#define TB371FC_SPMI_CORE 0x0c440000
+#define TB371FC_SPMI_CORE_SIZE 0x1100
+#define TB371FC_SPMI_OBSERVER 0x0e600000
+#define TB371FC_SPMI_OBSERVER_SIZE 0x100000
+#define TB371FC_SPMI_CONFIG 0x0c40a000
+#define TB371FC_SPMI_CONFIG_SIZE 0x26000
+#define TB371FC_SPMI_MAP_OFFSET 0x900
+#define TB371FC_SPMI_OWNER_OFFSET 0x700
+#define TB371FC_SPMI_APID_COUNT 512
+#define TB371FC_SPMI_EE 0
+#define TB371FC_SPMI_TIMEOUT_US 1000
+#define TB371FC_PON_RT_STS 0x0810
+#define TB371FC_PON_PERPH_SUBTYPE 0x0805
+#define TB371FC_PON_REASON1_GEN1 0x0808
+#define TB371FC_PON_WARM_RESET_REASON1_GEN1 0x080a
+#define TB371FC_PON_WARM_RESET_REASON2 0x080b
+#define TB371FC_POFF_REASON1_GEN1 0x080c
+#define TB371FC_PON_REASON1_GEN2 0x08c0
+#define TB371FC_PON_WARM_RESET_REASON1_GEN2 0x08c2
+#define TB371FC_POFF_REASON1_GEN2 0x08c5
+#define TB371FC_PON_OFF_REASON 0x08c7
+#define TB371FC_PON_FAULT_REASON1 0x08c8
+#define TB371FC_PON_S3_RESET_REASON 0x08ca
+#define TB371FC_PON_SOFT_RB_SPARE 0x088f
+#define TB371FC_GPIO6_RT_STS 0xc510
+#define TB371FC_KEY_DEBOUNCE_MS 30
+#define TB371FC_KEY_REPEAT_DELAY_MS 500
+#define TB371FC_KEY_REPEAT_MS 120
+#define TB371FC_KEY_POWER_LONG_MS 700
+#define TB371FC_KEY_POLL_100NS 100000
+typedef unsigned int TB371FC_INPUT_U32;
+typedef unsigned long long TB371FC_INPUT_U64;
+
+enum { Tb371fcSpmiOk, Tb371fcSpmiVersion, Tb371fcSpmiMapping, Tb371fcSpmiAddress,
+       Tb371fcSpmiDenied, Tb371fcSpmiFailure, Tb371fcSpmiTimeout, Tb371fcSpmiBadBus };
+enum { Tb371fcKeyNone, Tb371fcKeyUp, Tb371fcKeyDown, Tb371fcKeyEnter, Tb371fcKeyEscape, Tb371fcKeyFlush };
+enum { Tb371fcRawUp = 1, Tb371fcRawDown = 2, Tb371fcRawPower = 4 };
+
+typedef struct {
+  TB371FC_INPUT_U32 (*Read32)(void *Context, TB371FC_INPUT_U64 Address);
+  void (*Write32)(void *Context, TB371FC_INPUT_U64 Address, TB371FC_INPUT_U32 Value);
+  void (*DelayUs)(void *Context, TB371FC_INPUT_U32 Us);
+  void *Context;
+} TB371FC_SPMI_BUS;
+
+typedef struct {
+  TB371FC_INPUT_U32 Version, Ready, PonApid, GpioApid, LastStatus, LastAddress;
+} TB371FC_SPMI_STATE;
+
+typedef struct {
+  TB371FC_INPUT_U32 Initialized, Armed, Raw, Stable, PowerLong, Repeating;
+  TB371FC_INPUT_U64 LastNow, RawSince, PressSince, RepeatSince;
+} TB371FC_KEY_STATE;
+
+TB371FC_INPUT_U32 Tb371fcSpmiInitialize (const TB371FC_SPMI_BUS *Bus, TB371FC_SPMI_STATE *State);
+TB371FC_INPUT_U32 Tb371fcSpmiReadByte (const TB371FC_SPMI_BUS *Bus, TB371FC_SPMI_STATE *State,
+                             TB371FC_INPUT_U32 Address, TB371FC_INPUT_U32 *Value);
+TB371FC_INPUT_U32 Tb371fcKeySample (TB371FC_INPUT_U32 Pon, TB371FC_INPUT_U32 Gpio);
+TB371FC_INPUT_U32 Tb371fcKeysUpdate (TB371FC_KEY_STATE *State, TB371FC_INPUT_U32 Raw, TB371FC_INPUT_U64 NowMs);
+#endif

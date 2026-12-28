@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = Tb371fcR35RecordLib
+  FILE_GUID = DB12786E-CB94-4CD8-9501-6C7333F2F035
+  MODULE_TYPE = BASE
+  LIBRARY_CLASS = Tb371fcR35RecordLib|SEC
+[Sources]
+  Tb371fcR35RecordLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  tb371fcPkg/Tb371fcEarlyLog.dec
+  tb371fcPkg/Tb371fcR35Handoff.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryMapHelperLib
+  HobLib
+  TimerLib
+  Tb371fcR35CodecLib
+[Guids]
+  gTb371fcR35RecordGuid
+[BuildOptions]
+  GCC:*_*_*_CC_FLAGS = -DR35_EDK2
+  CLANGPDB:*_*_*_CC_FLAGS = -DR35_EDK2

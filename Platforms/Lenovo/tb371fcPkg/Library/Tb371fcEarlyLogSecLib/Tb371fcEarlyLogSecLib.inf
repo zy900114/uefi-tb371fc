@@ -1,0 +1,20 @@
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = Tb371fcEarlyLogSecLib
+  FILE_GUID = 9A4F43D7-FBD5-47E1-9BBF-394B742BF32A
+  MODULE_TYPE = BASE
+  LIBRARY_CLASS = EarlyLogSecLib|SEC
+[Sources]
+  Tb371fcEarlyLogSecLib.c
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  tb371fcPkg/Tb371fcEarlyLog.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  MemoryMapHelperLib
+  HobLib
+[Guids]
+  gTb371fcEarlyLogSnapshotGuid

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = Tb371fcRamLogLib
+  FILE_GUID                      = BC66D31A-ACB9-4D42-95AA-BBBBE17A45E4
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = RamLogLib
+
+[Sources]
+  Tb371fcRamLogLib.c
+
+[Packages]
+  tb371fcPkg/Tb371fcEarlyLog.dec
+  ArmPkg/ArmPkg.dec
+  MdePkg/MdePkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+
+[LibraryClasses]
+  ArmLib
+  BaseLib
+  BaseMemoryLib
+  MemoryMapHelperLib
+  PrintLib

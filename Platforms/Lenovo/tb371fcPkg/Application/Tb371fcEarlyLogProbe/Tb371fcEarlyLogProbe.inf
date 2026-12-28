@@ -1,0 +1,25 @@
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = Tb371fcEarlyLogProbe
+  FILE_GUID = 778886F6-FB79-436F-BA32-7DDE499BA29F
+  MODULE_TYPE = UEFI_APPLICATION
+  VERSION_STRING = 0.1
+  ENTRY_POINT = Tb371fcEarlyLogProbeEntry
+[Sources]
+  Tb371fcEarlyLogProbe.c
+[Packages]
+  MdePkg/MdePkg.dec
+  ArmPkg/ArmPkg.dec
+  SiliciumPkg/SiliciumPkg.dec
+  tb371fcPkg/Tb371fcEarlyLog.dec
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiBootServicesTableLib
+  UefiLib
+  BaseLib
+  BaseMemoryLib
+  MemoryAllocationLib
+  MemoryMapHelperLib
+  TimerLib
+[Protocols]
+  gEfiLoadedImageProtocolGuid

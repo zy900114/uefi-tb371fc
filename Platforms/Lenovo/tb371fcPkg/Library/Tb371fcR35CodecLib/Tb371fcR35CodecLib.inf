@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x00010005
+  BASE_NAME = Tb371fcR35CodecLib
+  FILE_GUID = B0E92373-E376-4F01-AE17-7D6A4A3B0035
+  MODULE_TYPE = BASE
+  LIBRARY_CLASS = Tb371fcR35CodecLib
+[Sources]
+  ../Tb371fcR35Common/R35Record.c
+[Packages]
+  MdePkg/MdePkg.dec
+  tb371fcPkg/Tb371fcR35Handoff.dec
+[BuildOptions]
+  GCC:*_*_*_CC_FLAGS = -DR35_EDK2
+  CLANGPDB:*_*_*_CC_FLAGS = -DR35_EDK2
