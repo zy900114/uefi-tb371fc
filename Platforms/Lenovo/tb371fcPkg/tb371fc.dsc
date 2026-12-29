@@ -94,7 +94,7 @@
   gEfiMdeModulePkgTokenSpaceGuid.PcdSupportProcessCapsuleAtRuntime|FALSE
 
 [LibraryClasses.common]
-  Tb371fcR35CodecLib|tb371fcPkg/Library/Tb371fcR35CodecLib/Tb371fcR35CodecLib.inf
+  J716fR35CodecLib|tb371fcPkg/Library/Tb371fcR35CodecLib/Tb371fcR35CodecLib.inf
   MemoryMapLib|tb371fcPkg/Library/MemoryMapLib/MemoryMapLib.inf
   RamLogLib|tb371fcPkg/Library/Tb371fcRamLogLib/Tb371fcRamLogLib.inf
   SerialPortLib|tb371fcPkg/Library/Tb371fcFrameBufferSerialPortLib/FrameBufferSerialPortLib.inf
