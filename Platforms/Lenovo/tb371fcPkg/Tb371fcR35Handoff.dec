@@ -7,7 +7,7 @@
 [Includes]
   Include
 [LibraryClasses]
-  Tb371fcR35RecordLib|Include/Library/Tb371fcR35RecordLib.h
-  Tb371fcR35CodecLib|Include/Library/Tb371fcR35CodecLib.h
+  J716fR35RecordLib|Include/Library/Tb371fcR35RecordLib.h
+  J716fR35CodecLib|Include/Library/Tb371fcR35CodecLib.h
 [Guids]
   gTb371fcR35RecordGuid = { 0x294DCDBA, 0x905D, 0x46D4, { 0xA1, 0x2F, 0x57, 0x68, 0xFE, 0x35, 0x71, 0x6F } }
