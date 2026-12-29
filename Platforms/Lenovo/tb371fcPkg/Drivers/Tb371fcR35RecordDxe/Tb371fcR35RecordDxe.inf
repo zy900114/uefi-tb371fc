@@ -19,7 +19,7 @@
   BaseLib
   BaseMemoryLib
   HobLib
-  Tb371fcR35CodecLib
+  J716fR35CodecLib
   MemoryMapHelperLib
   PrintLib
   UefiBootServicesTableLib
