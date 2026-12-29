@@ -108,7 +108,7 @@
   AssertLib|AdvLoggerPkg/Library/AssertLib/AssertLib.inf
 
 [LibraryClasses.common.SEC]
-  Tb371fcR35RecordLib|tb371fcPkg/Library/Tb371fcR35RecordLib/Tb371fcR35RecordLib.inf
+  J716fR35RecordLib|tb371fcPkg/Library/Tb371fcR35RecordLib/Tb371fcR35RecordLib.inf
   EarlyLogSecLib|tb371fcPkg/Library/Tb371fcEarlyLogSecLib/Tb371fcEarlyLogSecLib.inf
   EarlyHandoffLib|tb371fcPkg/Library/Tb371fcEarlyHandoffLib/Tb371fcEarlyHandoffLib.inf
   # The menu stage only publishes its own FV; no inherited XBL protocols.
