@@ -67,7 +67,7 @@ STATIC BOOLEAN PublishRamHandoffSlot (IN CONST R35Record *Record)
   return TRUE;
 }
 
-VOID EFIAPI Tb371fcR35RecordReset (VOID)
+VOID EFIAPI J716fR35RecordReset (VOID)
 {
   // SEC may precede constructors. Always initialize the complete lifetime state
   // and clear any prior-boot record from the reserved RAM handoff slot.
@@ -86,7 +86,7 @@ VOID EFIAPI Tb371fcR35RecordReset (VOID)
   }
 }
 
-BOOLEAN EFIAPI Tb371fcR35GetCurrentBootIdentity (OUT UINT64 *BootId, OUT UINT32 *Sequence)
+BOOLEAN EFIAPI J716fR35GetCurrentBootIdentity (OUT UINT64 *BootId, OUT UINT32 *Sequence)
 {
   UINT32 Current;
   if (BootId == NULL || Sequence == NULL) return FALSE;
@@ -99,7 +99,7 @@ BOOLEAN EFIAPI Tb371fcR35GetCurrentBootIdentity (OUT UINT64 *BootId, OUT UINT32 
   return TRUE;
 }
 
-EFI_STATUS EFIAPI Tb371fcR35RecordStage (IN CONST R35Record *Record)
+EFI_STATUS EFIAPI J716fR35RecordStage (IN CONST R35Record *Record)
 {
   UINT32 Current;
   if (!mReady || mStageAttempted || mPublishAttempted) return EFI_NOT_READY;
@@ -123,7 +123,7 @@ EFI_STATUS EFIAPI Tb371fcR35RecordStage (IN CONST R35Record *Record)
   return EFI_SUCCESS;
 }
 
-EFI_STATUS EFIAPI Tb371fcR35RecordPublish (VOID)
+EFI_STATUS EFIAPI J716fR35RecordPublish (VOID)
 {
   VOID *HobData;
   UINT32 Current;
