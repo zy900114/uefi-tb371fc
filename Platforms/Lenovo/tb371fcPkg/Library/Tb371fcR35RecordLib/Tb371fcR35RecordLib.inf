@@ -19,7 +19,7 @@
   MemoryMapHelperLib
   HobLib
   TimerLib
-  Tb371fcR35CodecLib
+  J716fR35CodecLib
 [Guids]
   gTb371fcR35RecordGuid
 [BuildOptions]
